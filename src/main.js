@@ -56,16 +56,6 @@ const groups = [
     ],
   },
   {
-    name: 'Math & CS Theory',
-    key: 'math',
-    color: '#e33ca6',
-    icon: 'angle',
-    items: [
-      { mark: '3B1B', title: '3Blue1Brown', url: '3blue1brown.com', type: 'Docs', color: '#3d4bc6' },
-      { mark: 'DM', title: 'Discrete Mathematics', url: 'openmathbook.org', type: 'Practice', color: '#9128d8' },
-    ],
-  },
-  {
     name: 'Databases & Backend',
     key: 'database',
     color: '#24b8e4',
