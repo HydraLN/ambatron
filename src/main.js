@@ -33,6 +33,13 @@ const groups = [
       { mark: 'B', title: "Beej's Guide to Networking", url: 'beej.us', type: 'Docs', color: '#7547f1' },
       { mark: 'LPI', title: 'Linux Programming Interface', url: 'man7.org', type: 'Book', color: '#13884f' },
       { mark: 'OS', title: 'Operating Systems: Three Easy Pieces', url: 'wisc.edu', type: 'Book', color: '#8632dd' },
+      { mark: 'LJ', title: 'Linux Journey', url: 'linuxjourney.com', type: 'Docs', color: '#28a745' },
+      { mark: 'WS', title: 'Wireshark Documentation', url: 'wireshark.org', type: 'Docs', color: '#1679a7' },
+      { mark: 'CCNA', title: 'Cisco Networking Academy', url: 'netacad.com', type: 'Course', color: '#049fd9' },
+      { mark: 'NM', title: 'NanangMrk', url: 'https://www.youtube.com/@NanangMrk', type: 'Video Course', color: '#ff0000' },
+      { mark: 'BH', title: 'Bilhanet', url: 'https://www.youtube.com/@BILHANET', type: 'Video Course', color: '#ff0000' },
+      { mark: 'ASL', title: 'Adi Setiawan Linux', url: 'https://www.youtube.com/@AdiSetiawanLinux', type: 'Video Course', color: '#ff0000' },
+      { mark: 'AD', title: 'Aji Diyantoro', url: 'https://www.youtube.com/@ajidiyantoro', type: 'Video Course', color: '#ff0000' },
     ],
   },
   {
@@ -43,6 +50,9 @@ const groups = [
     items: [
       { mark: 'OTW', title: 'OverTheWire Wargames', url: 'overthewire.org', type: 'Docs', color: '#dd2f54' },
       { mark: '⌁', title: 'Web Security Academy', url: 'portswigger.net', type: 'Course', color: '#ff5b2e' },
+      { mark: 'THM', title: 'TryHackMe', url: 'tryhackme.com', type: 'Course', color: '#ff5b2e' },
+      { mark: 'HTB', title: 'Hack The Box', url: 'hackthebox.com', type: 'Practice', color: '#9fef00' },
+      { mark: 'WG', title: 'OWASP WebGoat', url: 'owasp.org/www-project-webgoat', type: 'Practice', color: '#388e3c' },
     ],
   },
   {
@@ -66,6 +76,53 @@ const groups = [
       { mark: 'SQL', title: 'Use The Index, Luke', url: 'use-the-index-luke.com', type: 'Course', color: '#1596b4' },
     ],
   },
+  {
+    name: 'Programming & Scripting',
+    key: 'programming',
+    color: '#3776ab',
+    icon: 'code',
+    items: [
+      { mark: 'PY', title: 'Python Documentation', url: 'docs.python.org', type: 'Docs', color: '#3776ab' },
+      { mark: 'FCC', title: 'freeCodeCamp', url: 'freecodecamp.org', type: 'Course', color: '#0a0a23' },
+      { mark: 'GH', title: 'GitHub Skills', url: 'https://github.com', type: 'Course', color: '#24292e' },
+    ],
+  },
+  {
+    name: 'Cloud & DevOps',
+    key: 'devops',
+    color: '#2496ed',
+    icon: 'cloud',
+    items: [
+      { mark: 'DK', title: 'Docker Documentation', url: 'https://docker.com', type: 'Docs', color: '#2496ed' },
+      { mark: 'AWS', title: 'AWS Skill Builder', url: 'skillbuilder.aws', type: 'Course', color: '#ff9900' },
+    ],
+  },
+  {
+    name: 'Cybersecurity Reference',
+    key: 'cybersec_ref',
+    color: '#d32f2f',
+    icon: 'book',
+    items: [
+      { mark: 'NIST', title: 'NIST NICE Resources', url: 'nist.gov', type: 'Docs', color: '#1a237e' },
+      { mark: 'OWASP', title: 'OWASP', url: 'owasp.org', type: 'Docs', color: '#000000' },
+      { mark: 'MS', title: 'Microsoft Security 101', url: 'microsoft.github.io/Security-101', type: 'Docs', color: '#00a4ef' },
+    ],
+  },
+  {
+    name: 'Student Productivity Tools',
+    key: 'productivity_tools',
+    color: '#5e35b1',
+    icon: 'tool',
+    items: [
+      { mark: 'NT', title: 'Notion', url: 'notion.com', type: 'Docs', color: '#000000' },
+      { mark: 'TT', title: 'TickTick', url: 'ticktick.com', type: 'Docs', color: '#4772fa' },
+      { mark: 'TD', title: 'Todoist', url: 'todoist.com', type: 'Docs', color: '#e44332' },
+      { mark: 'MTD', title: 'Microsoft To Do', url: 'https://office.com', type: 'Docs', color: '#2564cf' },
+      { mark: 'GC', title: 'Google Calendar', url: 'https://google.com', type: 'Docs', color: '#4285f4' },
+      { mark: 'NC', title: 'Notion Calendar', url: 'https://notion.com', type: 'Docs', color: '#000000' },
+      { mark: 'AD', title: 'Any.do', url: 'any.do', type: 'Docs', color: '#0084ff' },
+    ],
+  },  
 ];
 
 function getIcon(name, size = 16) {
@@ -125,7 +182,6 @@ function renderCards() {
     }))
     .filter(g => g.items.length > 0);
 
-  // Mode fokus jika memilih 1 kategori saja
   container.className = active !== 'all'
     ? 'mt-8 w-full max-w-xl mx-auto px-4 text-left'
     : 'mt-8 w-full px-4 sm:px-6 columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-5 text-left';
@@ -161,7 +217,7 @@ function renderCards() {
   `).join('');
 }
 
-// TAMBAHKAN INI: Event Listeners (Search, Filter, Cmd+K)
+// Event Listeners (Search, Filter, Cmd+K)
 searchInput?.addEventListener('input', (e) => {
   query = e.target.value;
   renderCards();
