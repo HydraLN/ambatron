@@ -119,7 +119,6 @@ const groups = [
       { mark: 'TD', title: 'Todoist', url: 'todoist.com', type: 'Docs', color: '#e44332' },
       { mark: 'MTD', title: 'Microsoft To Do', url: 'office.com', type: 'Docs', color: '#2564cf' },
       { mark: 'GC', title: 'Google Calendar', url: 'google.com', type: 'Docs', color: '#4285f4' },
-      { mark: 'NC', title: 'Notion Calendar', url: 'notion.com', type: 'Docs', color: '#000000' },
       { mark: 'AD', title: 'Any.do', url: 'any.do', type: 'Docs', color: '#0084ff' },
     ],
   },  
